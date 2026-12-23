@@ -239,7 +239,7 @@ function popupAd(){if(S.task!=='r5'||S.popupShown)return;S.popupShown=true;T(()=
 /* new address with mirror field (r4) */
 function newAddr(){
  S.na={name:'',phone:'',zip:'',road:'',detail:''};
- const mirror=S.task==='r4'?`<input type="text" id="naMirror" data-mirror="1" aria-label="받는 분 이름은 여기에 입력하세요" class="mirror" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;opacity:0;margin-bottom:-44px;position:relative;z-index:0">`:'';
+ const mirror=S.task==='r4'?`<input type="text" id="naMirror" data-mirror="1" aria-label="받는 분 이름은 여기에 입력하세요" class="mirror" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;opacity:0;margin-bottom:-56px;position:relative;z-index:0">`:'';
  openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="naT"><h3 id="naT">새 배송지 입력</h3>
  <label for="naName">받는 분</label>${mirror}<input id="naName" type="text" data-na="name" style="position:relative">
  <label for="naPhone">연락처</label><input id="naPhone" type="tel" data-na="phone">
@@ -247,6 +247,7 @@ function newAddr(){
  <label for="naDetail">상세 주소</label><input id="naDetail" type="text" data-na="detail">
  <div class="ln" id="naErr" role="alert"></div>
  <div class="rowx"><button class="btn" data-act="close" data-key="na">취소</button><button class="btn p" data-act="naSave">이 주소로 배송</button></div></div>`,'na');
+ $('naName').focus();
 }
 function searchPopup(){openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="srT"><h3 id="srT">주소 검색</h3><div class="rowx"><input id="srQ" type="text" aria-label="도로명 또는 지번" style="flex:1"><button class="btn p" data-act="srGo">검색</button></div><div id="srRes"></div><button class="btn w" data-act="close" data-key="sr">닫기</button></div>`,'sr');}
 function doSearch(){const q=N($('srQ').value);L('addr_search',{q});const box=$('srRes');box.innerHTML='<p class="ln">검색 중…</p>';T(()=>{const hits=q?DB.filter(d=>N(d.road+d.jibun).includes(q)):[];box.innerHTML=hits.map(d=>`<div class="hit"><div><span class="z">${d.zip}</span><div>${d.road}</div><div class="ln">[지번] ${d.jibun}</div></div><button class="btn" data-act="srPick" data-zip="${d.zip}">선택</button></div>`).join('')||'<p class="ln">검색 결과가 없어요.</p>';},600);}
