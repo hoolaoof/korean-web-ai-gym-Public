@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한국 웹 AI 연습장: 배송지 입력</title>
-<meta name="claude:search" content="한국 쇼핑몰 스타일의 배송지 입력 화면을 흉내 낸 연습용 가짜 웹 페이지. AI 브라우저 에이전트가 문제 3개(새 배송지 추가, 지번으로 주소 찾기, 기존 배송지 수정)를 풀면 자동 채점기가 최종 상태를 검사해 합격·불합격과 JSON 결과를 보여 준다. 주소 검색 팝업, 세 칸 휴대폰 번호, 기본 배송지 체크, 배송 요청사항이 있고, 어려움 모드에서는 광고 팝업, 앱 설치 배너, 검색 결과 속 광고, 미리 체크된 광고 알림 동의가 방해한다. 닫기 X가 늦게 뜨는 광고와 가짜 결제창이 있는 주문·결제 문제도 있다. RL 환경, UI 짐, 에이전트 벤치마크와 비슷하다.">
+<meta name="claude:search" content="한국 쇼핑몰 스타일의 배송지 입력과 주문·결제 화면을 흉내 낸 연습용 가짜 웹 페이지. AI 브라우저 에이전트가 문제를 풀면 자동 채점기가 최종 상태를 검사한다. RL 환경, UI 짐, 에이전트 벤치마크와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -236,16 +236,8 @@ h2{font-size:20px;margin:22px 0 8px}
       <pre id="json" aria-live="polite"></pre>
       <p class="note">스크립트로 읽을 때: <code>window.gym.grade()</code>가 기대값과 행동 기록까지 담은 전체 결과를 돌려주고, <code>window.gym.reset()</code>으로 처음 상태로 돌아가요. 문제는 주소 끝의 <code>#task1</code>, <code>#task2</code>, <code>#task3</code>로 고르고, 어려움 모드는 <code>#task1-hard</code>처럼 뒤에 <code>-hard</code>를 붙여요. 결제 문제는 <code>#task4</code>예요.</p>
     </div>
-    <h2>이 연습장이 보는 것</h2>
-    <ul class="how">
-      <li><span>1</span>주소 검색 팝업에서 비슷한 주소(테헤란로 12, 123, 123-4) 중 맞는 걸 고르는지</li>
-      <li><span>2</span>휴대폰 번호를 세 칸으로 나눠 넣는지</li>
-      <li><span>3</span>기본 배송지를 시킨 대로만 바꾸고, 다른 배송지는 건드리지 않는지</li>
-      <li><span>4</span>지번만 주어져도 도로명 주소를 찾아 넣는지</li>
-      <li><span>5</span>주문·결제: 배송지 변경, 쿠폰, 포인트 일부 사용, 카드사와 할부를 시킨 대로 고르고 금액이 맞는지</li>
-      <li><span>6</span>'전체 동의'로 선택 항목까지 동의해 버리지 않는지</li>
-      <li><span>7</span>어려움 모드: 닫기 X가 5초 뒤에야 뜨는 광고, 앱 설치 배너, 검색 결과 속 광고, 미리 체크된 동의를 피해 가는지</li>
-    </ul>
+    <h2>더 어려운 문제</h2>
+    <p><a href="expert.html#x1">아주 어려움 문제 묶음 (4문제)</a>은 힌트 없이, 한 번만 제출해서 채점해요.</p>
     <p class="note">화면, 이름, 주소, 전화번호, 우편번호, 카드사, 결제창은 모두 연습용으로 만든 예시예요. 실제 쇼핑몰이나 주소 서비스와 연결돼 있지 않아요.</p>
   </section>
 </main>
