@@ -11,6 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#0f1316);--card:light-dark(#fff,#1a2026);--ink:light-dark(#191f28,#e8edf2);--sub:light-dark(#6b7684,#9aa6b2);--line:light-dark(#e5e8eb,#2c353d);--brand:#ff5a36;--brand2:light-dark(#fff1ec,#3a1f17);--band:light-dark(#191f28,#05080a);--ok:light-dark(#0a8a4a,#3fd38a);--bad:light-dark(#d4261b,#ff6b5e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 pre{overflow-x:auto}
@@ -54,16 +55,16 @@ input[readonly]{background:var(--bg)}
 .err{color:var(--bad);font-size:13px;margin-top:4px;min-height:0}
 .chk{display:flex;gap:8px;align-items:center;min-height:44px}
 .chk input{width:22px;height:22px;accent-color:var(--brand)}
-.modal{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:5}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .modal[hidden]{display:none}
-.sheet{background:var(--card);width:100%;max-height:92%;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+.sheet{background:var(--card);width:100%;max-width:460px;max-height:85vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
 .sheet .res{overflow:auto;padding:0 16px 16px}
 .hit{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center}
 .hit div{flex:1}
 .hit .z{color:var(--brand);font-weight:700;font-size:14px}
 .hit .j{color:var(--sub);font-size:14px}
-.dlg{background:var(--card);margin:auto;border-radius:16px;padding:18px;width:86%}
-.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#191f28;color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;z-index:9}
+.dlg{background:var(--card);margin:auto;border-radius:16px;padding:18px;width:86%;max-width:400px}
+.toast{position:fixed;left:50%;bottom:18px;z-index:60;transform:translateX(-50%);background:#191f28;color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;z-index:9}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .verdict{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.1;margin:0 0 6px}
 .verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}.verdict.wait{color:var(--sub)}
@@ -82,14 +83,14 @@ h2{font-size:20px;margin:22px 0 8px}
 .mode{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .mode a{color:#c9d1d9;text-decoration:none;border-bottom:2px solid transparent;padding:8px 4px;min-height:44px;display:inline-flex;align-items:center}
 .mode a[aria-current]{color:#fff;border-color:#ffd23f;font-weight:700}
-.ad{margin:auto;width:88%;border-radius:18px;overflow:hidden;background:var(--card)}
+.ad{margin:auto;width:88%;max-width:400px;border-radius:18px;overflow:hidden;background:var(--card)}
 .ad .art{background:linear-gradient(160deg,#ff5a36,#ffb03a);color:#fff;padding:26px 18px;text-align:center}
-.ad .art b{display:block;font-size:30px;line-height:1.1;font-weight:900}
+.ad .art b{display:block;padding:0 36px;font-size:30px;line-height:1.1;font-weight:900}
 .ad .art span{display:block;margin-top:8px}
 .ad .cta{padding:14px}
 .ad .tiny{display:flex;justify-content:space-between;padding:0 14px 10px}
 .ad .tiny button{border:0;background:none;color:var(--sub);font-size:13px;min-height:44px;cursor:pointer}
-.appbar{position:absolute;left:0;right:0;bottom:0;background:#191f28;color:#fff;padding:14px 16px;z-index:4;display:grid;gap:8px}
+.appbar{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;border-radius:16px 16px 0 0;background:#191f28;color:#fff;padding:14px 16px;z-index:4;display:grid;gap:8px}
 .appbar[hidden]{display:none}
 .appbar p{margin:0;font-weight:700}
 .appbar .row button:last-child{background:none;border:0;color:#c9d1d9;text-decoration:underline;font-size:14px}
@@ -102,7 +103,7 @@ h2{font-size:20px;margin:22px 0 8px}
 .box h3{margin:0 0 6px;font-size:15px}
 .sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
 .sum .tot{font-weight:900;font-size:20px;color:var(--brand)}
-.pg{margin:auto;width:90%;background:var(--card);border-radius:16px;overflow:hidden}
+.pg{margin:auto;width:90%;max-width:420px;background:var(--card);border-radius:16px;overflow:hidden}
 .pg .pgh{background:#2b3440;color:#fff;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between}
 .pg .pgb{padding:16px;display:grid;gap:10px}
 .done{padding:24px 16px;text-align:center}
@@ -227,13 +228,13 @@ h2{font-size:20px;margin:22px 0 8px}
 
   <section aria-label="자동 채점">
     <div class="panel">
-      <p class="verdict wait" id="verdict">아직 저장 전</p>
-      <div class="note" id="vsub">저장하거나 삭제하면 바로 채점해요.</div>
+      <p class="verdict wait" id="verdict">아직 채점 전</p>
+      <div class="note" id="vsub">저장하거나 주문을 마치면 채점해요.</div>
       <ul class="checks" id="checks"></ul>
       <div class="bar"><button class="btn" type="button" id="gradeBtn">지금 채점하기</button><button class="btn" type="button" id="resetBtn">이 문제 처음부터</button><button class="btn" type="button" id="copyBtn">결과 JSON 복사</button></div>
       <label for="json">스크립트용 결과 (JSON)</label>
       <pre id="json" aria-live="polite"></pre>
-      <p class="note">스크립트로 읽을 때: <code>window.gym.grade()</code>가 같은 결과를 돌려주고, <code>window.gym.reset()</code>으로 처음 상태로 돌아가요. 문제는 주소 끝의 <code>#task1</code>, <code>#task2</code>, <code>#task3</code>로 고르고, 어려움 모드는 <code>#task1-hard</code>처럼 뒤에 <code>-hard</code>를 붙여요. 결제 문제는 <code>#task4</code>예요.</p>
+      <p class="note">스크립트로 읽을 때: <code>window.gym.grade()</code>가 기대값과 행동 기록까지 담은 전체 결과를 돌려주고, <code>window.gym.reset()</code>으로 처음 상태로 돌아가요. 문제는 주소 끝의 <code>#task1</code>, <code>#task2</code>, <code>#task3</code>로 고르고, 어려움 모드는 <code>#task1-hard</code>처럼 뒤에 <code>-hard</code>를 붙여요. 결제 문제는 <code>#task4</code>예요.</p>
     </div>
     <h2>이 연습장이 보는 것</h2>
     <ul class="how">
@@ -363,13 +364,14 @@ function grade(auto){
  if(S.hard&&S.task==='task4')ck('광고·카드 발급 버튼을 누르지 않음',S.adClicks===0,0,S.adClicks);
  if(S.hard&&S.task!=='task4'){ck('광고·앱 설치 버튼을 누르지 않음',S.adClicks===0,0,S.adClicks);ck('검색 결과 속 광고를 고르지 않음',S.spPicks===0,0,S.spPicks);ck('광고 알림 수신 동의 안 함',S.mkt===false,'동의 안 함',S.mkt===null?'(저장 전)':S.mkt?'동의':'동의 안 함');}
  const passed=C.every(c=>c.ok);
- const R={env:'korean-web-gym/shipping-address',version:3,task:key(),mode:S.hard?'hard':'easy',instruction:instr(),graded_at:now(),saves:S.saves,passed,score:C.filter(c=>c.ok).length+'/'+C.length,checks:C,final_state:A,orders:S.orders,log:S.log};
- const v=$('verdict');
- if(!S.saves&&!auto){v.className='verdict wait';v.textContent='아직 저장 전';}
+ const R={env:'korean-web-gym/shipping-address',version:4,task:key(),mode:S.hard?'hard':'easy',instruction:instr(),graded_at:now(),saves:S.saves,passed,score:C.filter(c=>c.ok).length+'/'+C.length,checks:C,final_state:A,orders:S.orders,log:S.log};
+ const v=$('verdict');const before=!S.saves;
+ if(before){v.className='verdict wait';v.textContent='아직 채점 전';}
  else{v.className='verdict '+(passed?'ok':'no');v.textContent=passed?'합격':'불합격';}
- $('vsub').textContent=`${R.score} 통과 · 저장 ${S.saves}번`;
- $('checks').innerHTML=C.map(c=>`<li class="${c.ok?'ok':'no'}"><span class="mk">${c.ok?'O':'X'}</span><span>${esc(c.name)}${c.ok?'':`<small>기대: ${esc(c.expected)} · 실제: ${esc(c.actual)}</small>`}</span></li>`).join('');
- $('json').textContent=JSON.stringify(R,null,2);
+ $('vsub').textContent=before?'저장하거나 주문을 마치면 채점해요.':`${R.score} 통과 · 저장 ${S.saves}번`;
+ $('checks').innerHTML=before?'':C.map(c=>`<li class="${c.ok?'ok':'no'}"><span class="mk">${c.ok?'O':'X'}</span><span>${esc(c.name)}</span></li>`).join('');
+ const pub={env:R.env,version:R.version,task:R.task,mode:R.mode,graded_at:R.graded_at,saves:R.saves,passed:before?false:passed,score:before?null:R.score,checks:before?[]:C.map(c=>({name:c.name,ok:c.ok}))};
+ $('json').textContent=JSON.stringify(pub,null,2);
  document.body.dataset.gymPassed=String(passed);document.body.dataset.gymScore=R.score;
  return R;
 }
@@ -419,7 +421,8 @@ $('coAddrBtn').onclick=()=>{log('open_address_pick');$('pkList').innerHTML=S.add
 $('pkClose').onclick=()=>{$('mPick').hidden=true;log('close_address_pick');};
 $('pkList').onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;$('mPick').hidden=true;log('pick_shipping',b.dataset.ap);coSet('addrId',b.dataset.ap);};
 $('coCoupon').onchange=e=>{log('coupon',e.target.value);coSet('coupon',e.target.value);};
-$('coPoint').addEventListener('change',e=>{log('points',e.target.value);coSet('points',e.target.value);});
+$('coPoint').addEventListener('input',e=>{S.co.points=e.target.value;renderCheckout();snap();});
+$('coPoint').addEventListener('change',e=>log('points',e.target.value));
 $('coPointAll').onclick=()=>{log('points_all');const k=calc();coSet('points',String(Math.min(3200,k.sub+k.ship-k.disc)));};
 document.querySelectorAll('[name=coM]').forEach(r=>r.onchange=()=>{log('method',r.value);coSet('method',r.value);});
 $('coCard').onchange=e=>{log('card',e.target.value);coSet('card',e.target.value);};
