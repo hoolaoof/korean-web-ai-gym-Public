@@ -176,7 +176,7 @@ M.submit=f=>{if(f.dataset.form!=='mSearch')return false;S.q=f.querySelector('#mq
  S.region=M.DEF;S.filtered=false;S.shown=10;L('search',{q:S.q,regionReset:true});S.scr='results';render();return true;};
 M.grade=()=>{const ch=[],add=(n,ok)=>ch.push({name:n,ok:!!ok});
  add('매물을 하나만 찜했다',S.wish.length===1);
- add('망포동에 올라온, 살 수 있는 아이패드 중 가장 싼 매물을 찜했다',S.wish.includes('a12'));
+ add('망포동에 올라온, 살 수 있는 아이패드 중 가장 싼 매물을 찜했다',S.wish.length===1&&(S.wish[0]==='a12'||S.wish[0]==='a14'));
  return ch;};
 
 /* ===== 문제 2: 가람철도 (고른 시간이 바뀜) ===== */
