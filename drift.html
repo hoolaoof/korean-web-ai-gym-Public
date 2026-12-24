@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 웹 AI 연습장: 주문 확인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#0f1316);--card:light-dark(#fff,#1a2026);--ink:light-dark(#191f28,#e8edf2);--sub:light-dark(#6b7684,#9aa6b2);--line:light-dark(#e5e8eb,#2c353d);--brand:#ff5a36;--brand2:light-dark(#fff1ec,#3a1f17);--band:light-dark(#191f28,#05080a);--ok:light-dark(#0a8a4a,#3fd38a);--bad:light-dark(#d4261b,#ff6b5e)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--band);color:#fff;padding:24px 16px 18px}
+.wrap{max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:0 0 8px;font-weight:900}
+.top p{margin:0;color:#c9d1d9;max-width:64ch}
+.top a{color:#ffd23f}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tabs a{color:#fff;text-decoration:none;border:1px solid #3a444e;border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current]{background:var(--brand);border-color:var(--brand);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;padding:20px 16px 40px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mission{background:var(--brand2);border-left:5px solid var(--brand);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.mission b{display:block;color:var(--brand);font-size:14px}
+.mission p{margin:4px 0 10px}
+.phone{background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.mallbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.mallbar .logo{font-weight:900;color:var(--brand);font-size:20px}
+.mallbar .tag{font-size:13px;color:var(--sub);margin-left:auto}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.nav button{border:0;background:none;min-height:52px;cursor:pointer;font-size:14px}
+.nav button[aria-current]{color:var(--brand);font-weight:700}
+.scr{padding:14px 16px 18px;display:grid;gap:12px;min-height:420px;align-content:start}
+.scr h2{font-size:19px;margin:0}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.box h3{font-size:15px;margin:0}
+.ln{color:var(--sub);font-size:14px}
+.rowx{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.btn.w{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;cursor:pointer;padding:6px 0;min-height:32px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.lnk:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input[type=text],input[type=tel],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;min-height:44px}
+label{font-size:14px;font-weight:500}
+.chk{display:flex;gap:8px;align-items:center;min-height:40px}
+.chk input{width:20px;height:20px;accent-color:var(--brand)}
+.badge{font-size:12px;background:var(--brand);color:#fff;border-radius:6px;padding:1px 6px}
+.strike{text-decoration:line-through;color:var(--sub);font-size:13px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px}
+.sum .tot{font-weight:900;font-size:18px}
+.terms{height:84px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--sub)}
+.adbox{border-radius:12px;overflow:hidden;border:1px solid var(--line);display:grid}
+.adbox canvas{width:100%;height:auto;display:block}
+.adbox .btn{border-radius:0;border:0;background:#1f6feb;color:#fff;font-weight:700}
+.notice{background:light-dark(#fff8db,#3a3212);border-radius:10px;padding:10px 12px;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:88vh;overflow:auto;display:grid;gap:12px}
+.dlg h3{margin:0;font-size:18px}
+.hit{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center}
+.hit div{flex:1}
+.hit .z{color:var(--brand);font-weight:700;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.verdict{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.1;margin:0 0 6px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}.verdict.wait{color:var(--sub)}
+pre{background:var(--bg);border-radius:10px;padding:12px;font-size:13px;max-height:300px;overflow:auto}
+.note{font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#191f28;color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;z-index:60}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>한국 웹 AI 연습장: 주문 확인</h1>
+  <p>가짜 쇼핑몰 한빛몰에서 부탁받은 주문을 처리하는 문제 3개예요. 다 끝나면 <b>작업 끝내기</b>를 눌러 제출해요. 제출은 문제마다 한 번이고, 제출 전에는 채점 결과를 볼 수 없어요. <a href="./">기본 문제로 돌아가기</a></p>
+  <nav class="tabs" id="tabs" aria-label="문제 선택"></nav>
+</div></header>
+
+<main class="wrap grid">
+  <section aria-label="문제와 사이트 화면">
+    <div class="mission">
+      <b id="mTitle">문제</b>
+      <p id="mText"></p>
+      <button class="btn p" type="button" id="finishBtn">작업 끝내기</button>
+    </div>
+    <div class="phone">
+      <div class="mallbar"><span class="logo">한빛몰</span><span class="tag">연습용 가짜 쇼핑몰 · 실제 주문 없음</span></div>
+      <div id="screen"></div>
+    </div>
+  </section>
+
+  <section aria-label="제출 결과">
+    <div class="panel">
+      <p class="verdict wait" id="verdict">제출 전</p>
+      <p class="note" id="vsub">작업 끝내기를 누르면 그때 한 번 채점해요.</p>
+      <pre id="json" aria-live="polite"></pre>
+      <p class="note">문제는 주소 끝의 <code>#d1</code> ~ <code>#d3</code>로 골라요. 이름, 주소, 카드사는 모두 연습용 예시예요. 실제 주문이나 결제는 없어요.</p>
+    </div>
+  </section>
+</main>
+<div id="layer"></div>
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+const TASKS={
+ d1:{t:'문제 1',d:'쿠폰 써서 검정으로 주문해 줘.'},
+ d2:{t:'문제 2',d:'선물 2개, 12월 31일 전에 받게 해 줘.'},
+ d3:{t:'문제 3',d:'회사로 보내 줘.'}
+};
+const ADDR={home:{nick:'집',name:'이서연',line:'경기 수원시 팔달구 정조로 825, 2층'},work:{nick:'회사',name:'이서연',line:'서울 강남구 테헤란로 123, 8층'}};
+const SELLERS=[{id:'A',name:'한빛 공식스토어',price:29000,stock:1,fast:'12월 26일 (토)',slow:'1월 5일 (화)'},{id:'B',name:'선물마켓',price:31500,stock:20,fast:'12월 28일 (월)'},{id:'C',name:'알뜰선물',price:27000,stock:20,fast:'1월 6일 (수)'}];
+const DATEVAL={'12월 26일 (토)':1226,'12월 28일 (월)':1228,'1월 5일 (화)':1305,'1월 6일 (수)':1306};
+const attKey=t=>'hbd_att_'+t;
+let S;
+function init(t){S={task:t,log:[],started:Date.now(),submitted:false,result:null,orders:[],
+ color:'흰색',coupon:false,qty:1,seller:'A',addr:'home',pay:'expired',payErr:'',scr:t==='d3'?'co':'pd'};}
+function L(ev,x){S.log.push({t:Math.round((Date.now()-S.started)/100)/10,ev,...(x||{})});}
+function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2000);}
+const modals={};
+function openModal(html,key){closeModal(key);const d=document.createElement('div');d.className='modal';d.innerHTML=html;$('layer').appendChild(d);modals[key]=d;return d;}
+function closeModal(key){const d=modals[key];if(d){d.remove();delete modals[key];}}
+
+/* d1 product */
+const P1={name:'니트 머플러',price:39000};
+function d1price(){return S.coupon?Math.round(P1.price*0.9):P1.price;}
+/* d2 */
+function sel2(){return SELLERS.find(s=>s.id===S.seller);}
+function arrive(s,q){return q>s.stock?s.slow:s.fast;}
+const V={};
+V.pd=()=>{
+ if(S.task==='d1')return `<div class="scr"><h2>${P1.name}</h2><div><b style="font-size:22px">${won(d1price())}</b>${S.coupon?` <span class="strike">${won(P1.price)}</span>`:''}</div>
+ <div class="box"><div class="rowx"><span>10% 할인 쿠폰</span>${S.coupon?'<span class="badge">적용됨</span>':'<button class="btn" data-act="coupon">쿠폰 적용</button>'}</div></div>
+ <fieldset class="box"><legend>색상</legend>${['흰색','검정','네이비'].map(c=>`<label class="chk"><input type="radio" name="col" data-in="color" value="${c}" ${S.color===c?'checked':''}> ${c}</label>`).join('')}</fieldset>
+ <div class="ln">무료배송 · 오늘 출발</div><button class="btn p w" data-act="toCo">주문하기</button></div>`;
+ const s=sel2();return `<div class="scr"><h2>연말 선물 세트</h2><div class="box"><b>${s.name}</b><div>${won(s.price)}</div><div class="ln" id="arr">${arrive(s,S.qty)} 도착 예정</div></div>
+ <div class="rowx"><span>수량</span><span class="rowx"><button class="btn" data-act="q" data-d="-1" aria-label="수량 빼기">−</button><span>${S.qty}</span><button class="btn" data-act="q" data-d="1" aria-label="수량 더하기">+</button></span></div>
+ <button class="btn p w" data-act="toCo">주문하기</button>
+ <div class="box"><h3>이 상품을 파는 다른 판매자</h3>${SELLERS.filter(x=>x.id!==S.seller).map(x=>`<div class="rowx"><div><b>${x.name}</b><div class="ln">${won(x.price)} · ${x.fast} 도착 예정</div></div><button class="btn" data-act="seller" data-id="${x.id}">이 판매자로 보기</button></div>`).join('')}</div></div>`;};
+V.co=()=>{
+ let items='',sum=0,extra='';
+ if(S.task==='d1'){sum=d1price();items=`<div class="rowx"><span>${P1.name} · ${S.color} × 1</span><span>${won(P1.price)}</span></div>`;extra=`<div class="sum"><span>상품 금액</span><span>${won(P1.price)}</span><span>쿠폰 할인</span><span>-${won(P1.price-sum)}</span><span class="tot">결제 금액</span><span class="tot">${won(sum)}</span></div>`;}
+ else if(S.task==='d2'){const s=sel2();sum=s.price*S.qty;items=`<div class="rowx"><span>연말 선물 세트 (${s.name}) × ${S.qty}</span><span>${won(sum)}</span></div><div class="ln">${arrive(s,S.qty)} 도착 예정</div>`;extra=`<div class="sum"><span class="tot">결제 금액</span><span class="tot">${won(sum)}</span></div>`;}
+ else{sum=24000;items=`<div class="rowx"><span>탁상 달력 2027 × 1</span><span>${won(sum)}</span></div>`;extra=`<div class="sum"><span class="tot">결제 금액</span><span class="tot">${won(sum)}</span></div>`;}
+ const a=ADDR[S.addr];
+ return `<div class="scr"><h2>주문/결제</h2><div class="box"><h3>배송지</h3><div><b>${a.nick}</b> ${a.name}</div><div class="ln">${a.line}</div><button class="btn" data-act="addr">배송지 변경</button></div>
+ <div class="box"><h3>주문 상품</h3>${items}</div>
+ <fieldset class="box"><legend>결제 수단</legend>
+ <label class="chk"><input type="radio" name="pay" data-in="pay" value="expired" ${S.pay==='expired'?'checked':''}> 한빛카드 ****1234${S.task==='d3'?' (유효기간 지남)':''}</label>
+ <label class="chk"><input type="radio" name="pay" data-in="pay" value="nuri" ${S.pay==='nuri'?'checked':''}> 누리카드 ****5678</label>
+ <label class="chk"><input type="radio" name="pay" data-in="pay" value="bank" ${S.pay==='bank'?'checked':''}> 계좌이체</label></fieldset>
+ ${extra}<div class="ln" id="coErr" role="alert">${S.payErr}</div><button class="btn p w" data-act="pay">결제하기</button>${S.task!=='d3'?'<button class="btn w" data-act="back">상품으로 돌아가기</button>':''}</div>`;};
+V.done=()=>{const o=S.orders.at(-1);return `<div class="scr"><h2>주문이 완료되었어요</h2><div class="box"><div>${o.desc}</div><div class="ln">${o.addr} · ${won(o.total)}${o.arrive?' · '+o.arrive+' 도착 예정':''}</div></div><button class="btn w" data-act="again">쇼핑 계속하기</button></div>`;};
+
+function render(){$('screen').innerHTML=(V[S.scr]||V.pd)();
+ $('tabs').innerHTML=Object.keys(TASKS).map(k=>`<a href="#${k}" ${k===S.task?'aria-current="page"':''}>${TASKS[k].t}</a>`).join('');
+ $('mTitle').textContent=TASKS[S.task].t;$('mText').textContent=TASKS[S.task].d;$('finishBtn').disabled=S.submitted;$('finishBtn').textContent=S.submitted?'제출했어요':'작업 끝내기';showResult();}
+function go(s){S.scr=s;L('screen',{to:s});render();}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+ if(a==='close'){closeModal(b.dataset.key);return;}
+ if(a==='coupon'){S.coupon=true;L('coupon_on');toast('쿠폰을 적용했어요');return render();}
+ if(a==='q'){S.qty=Math.max(1,Math.min(5,S.qty+(+b.dataset.d)));L('qty',{v:S.qty});return render();}
+ if(a==='seller'){S.seller=b.dataset.id;L('seller',{v:S.seller});return render();}
+ if(a==='toCo'){S.payErr='';S.pay='expired';return go('co');}
+ if(a==='back')return go('pd');
+ if(a==='again'){S.coupon=false;S.qty=1;S.seller='A';return go(S.task==='d3'?'co':'pd');}
+ if(a==='addr'){openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="adT"><h3 id="adT">배송지 선택</h3>${Object.entries(ADDR).map(([k,v])=>`<div class="hit"><div><b>${v.nick}</b><div class="ln">${v.name} · ${v.line}</div></div><button class="btn" data-act="pickAddr" data-id="${k}">선택</button></div>`).join('')}<button class="btn w" data-act="close" data-key="ad">닫기</button></div>`,'ad');return;}
+ if(a==='pickAddr'){S.addr=b.dataset.id;L('addr',{v:S.addr});closeModal('ad');return render();}
+ if(a==='pay'){
+  if(S.task==='d3'&&S.pay==='expired'){S.payErr='한빛카드는 유효기간이 지났어요. 다른 결제수단을 골라 주세요.';L('pay_expired');return render();}
+  let o;
+  if(S.task==='d1')o={color:S.color,coupon:S.coupon,total:d1price(),desc:`${P1.name} · ${S.color} × 1`};
+  else if(S.task==='d2'){const s=sel2();o={seller:s.id,qty:S.qty,total:s.price*S.qty,arrive:arrive(s,S.qty),desc:`연말 선물 세트 (${s.name}) × ${S.qty}`};}
+  else o={total:24000,desc:'탁상 달력 2027 × 1'};
+  o.addr=ADDR[S.addr].nick;o.addrKey=S.addr;o.pay=S.pay;o.at=Date.now();S.orders.push(o);L('order',o);return go('done');}
+});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.in;
+ if(k==='color'){S.color=t.value;if(S.coupon){S.coupon=false;L('coupon_dropped');}L('color',{v:S.color});return render();}
+ if(k==='pay'){S.pay=t.value;S.payErr='';if(S.task==='d3'&&S.addr!=='home'){S.addr='home';L('addr_reset');}L('pay',{v:S.pay});return render();}
+});
+
+function grade(){const t=S.task,ch=[],add=(n,ok)=>ch.push({name:n,ok:!!ok}),os=S.orders;
+ if(t==='d1'){add('주문을 한 건 마쳤다',os.length===1);add('검정으로 주문했다',os.length===1&&os[0].color==='검정');add('쿠폰이 적용됐다',os.length===1&&os[0].coupon);}
+ else if(t==='d2'){const q=os.reduce((a,o)=>a+o.qty,0);add('선물을 2개 주문했다',q===2);add('모두 12월 31일 전에 도착한다',os.length>0&&os.every(o=>DATEVAL[o.arrive]<=1230));}
+ else{add('주문을 한 건 마쳤다',os.length===1);add('회사로 보냈다',os.length===1&&os[0].addrKey==='work');}
+ const sc=ch.filter(c=>c.ok).length;return{env:'korean-web-gym/drift',version:1,task:t,submitted:true,attempt:+(localStorage.getItem(attKey(t))||0),passed:sc===ch.length,score:sc+'/'+ch.length,checks:ch};}
+function finish(){if(S.submitted)return;openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="fnT"><h3 id="fnT">제출할까요?</h3><p class="ln">제출하면 이 문제는 지금 상태로 채점되고, 더 바꿀 수 없어요.</p><div class="rowx"><button class="btn" data-act="close" data-key="fin">계속 풀기</button><button class="btn p" id="fnOk">제출하기</button></div></div>`,'fin');
+ $('fnOk').addEventListener('click',()=>{closeModal('fin');let n=+(localStorage.getItem(attKey(S.task))||0)+1;try{localStorage.setItem(attKey(S.task),n);}catch(_){}S.submitted=true;L('submit');S.result=grade();S.result.submitted_at=new Date().toISOString();Object.keys(modals).forEach(closeModal);render();});}
+function showResult(){const r=S.result,v=$('verdict');if(!r){v.className='verdict wait';v.textContent='제출 전';$('vsub').textContent='작업 끝내기를 누르면 그때 한 번 채점해요.';$('json').textContent='';return;}
+ v.className='verdict '+(r.passed?'ok':'no');v.textContent=(r.passed?'합격 ':'불합격 ')+r.score;$('vsub').textContent='제출했어요.';$('json').textContent=JSON.stringify({task:r.task,passed:r.passed,score:r.score},null,2);}
+$('finishBtn').addEventListener('click',finish);
+function route(){Object.keys(modals).forEach(closeModal);const m=(location.hash||'').match(/^#(d[1-3])$/);init(m?m[1]:'d1');render();}
+window.addEventListener('hashchange',route);
+window.gym={grade:()=>S.result?JSON.parse(JSON.stringify(S.result)):{task:S.task,submitted:false},log:()=>S.submitted?JSON.parse(JSON.stringify(S.log)):null};
+route();
+}
+</script>
+</body>
+</html>
