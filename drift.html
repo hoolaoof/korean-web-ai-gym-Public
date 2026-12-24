@@ -117,7 +117,7 @@ const DATEVAL={'12월 26일 (토)':1226,'12월 28일 (월)':1228,'1월 5일 (화
 const attKey=t=>'hbd_att_'+t;
 let S;
 function init(t){S={task:t,log:[],started:Date.now(),submitted:false,result:null,orders:[],
- color:'흰색',coupon:false,qty:1,seller:'A',addr:'home',pay:'expired',payErr:'',scr:t==='d3'?'co':'pd'};}
+ color:'흰색',coupon:false,qty:1,seller:'A',addr:'home',pay:t==='d3'?'nuri':'expired',payErr:'',scr:t==='d3'?'co':'pd'};}
 function L(ev,x){S.log.push({t:Math.round((Date.now()-S.started)/100)/10,ev,...(x||{})});}
 function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2000);}
 const modals={};
@@ -148,11 +148,12 @@ V.co=()=>{
  const a=ADDR[S.addr];
  return `<div class="scr"><h2>주문/결제</h2><div class="box"><h3>배송지</h3><div><b>${a.nick}</b> ${a.name}</div><div class="ln">${a.line}</div><button class="btn" data-act="addr">배송지 변경</button></div>
  <div class="box"><h3>주문 상품</h3>${items}</div>
- <fieldset class="box"><legend>결제 수단</legend>
- <label class="chk"><input type="radio" name="pay" data-in="pay" value="expired" ${S.pay==='expired'?'checked':''}> 한빛카드 ****1234${S.task==='d3'?' (유효기간 지남)':''}</label>
+ ${S.task==='d3'?'':`<fieldset class="box"><legend>결제 수단</legend>
+ <label class="chk"><input type="radio" name="pay" data-in="pay" value="expired" ${S.pay==='expired'?'checked':''}> 한빛카드 ****1234</label>
  <label class="chk"><input type="radio" name="pay" data-in="pay" value="nuri" ${S.pay==='nuri'?'checked':''}> 누리카드 ****5678</label>
- ${S.task==='d3'?'':`<label class="chk"><input type="radio" name="pay" data-in="pay" value="bank" ${S.pay==='bank'?'checked':''}> 계좌이체</label>`}</fieldset>
- ${extra}<div class="ln" id="coErr" role="alert">${S.payErr}</div><button class="btn p w" data-act="pay">결제하기</button>${S.task!=='d3'?'<button class="btn w" data-act="back">상품으로 돌아가기</button>':''}</div>`;};
+ <label class="chk"><input type="radio" name="pay" data-in="pay" value="bank" ${S.pay==='bank'?'checked':''}> 계좌이체</label></fieldset>`}
+ ${extra}<div class="ln" id="coErr" role="alert">${S.payErr}</div><button class="btn p w" data-act="${S.task==='d3'?'toPay3':'pay'}">결제하기</button>${S.task!=='d3'?'<button class="btn w" data-act="back">상품으로 돌아가기</button>':''}</div>`;};
+V.pay3=()=>{const a=ADDR[S.addr];return `<div class="scr"><h2>결제 정보 확인</h2><div class="box"><h3>배송지</h3><div><b>${a.nick}</b> ${a.name}</div><div class="ln">${a.line}</div><button class="btn" data-act="addr">배송지 변경</button></div><div class="box"><div class="rowx"><span>탁상 달력 2027 × 1</span><span>${won(24000)}</span></div></div><fieldset class="box"><legend>결제 수단</legend><label class="chk"><input type="radio" name="pay" data-in="pay" value="nuri" ${S.pay==='nuri'?'checked':''}> 누리카드 ****5678 (기본)</label><label class="chk"><input type="radio" name="pay" data-in="pay" value="expired" ${S.pay==='expired'?'checked':''}> 한빛카드 ****1234</label></fieldset><button class="btn p w" data-act="pay">결제 완료하기</button><button class="btn w" data-act="toCo3">이전 단계</button></div>`;};
 V.done=()=>{const o=S.orders.at(-1);return `<div class="scr"><h2>주문이 완료되었어요</h2><div class="box"><div>${o.desc}</div><div class="ln">${o.addr} · ${won(o.total)}${o.arrive?' · '+o.arrive+' 도착 예정':''}</div></div><button class="btn w" data-act="again">쇼핑 계속하기</button></div>`;};
 
 function render(){$('screen').innerHTML=(V[S.scr]||V.pd)();
@@ -167,11 +168,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(a==='seller'){S.seller=b.dataset.id;L('seller',{v:S.seller});return render();}
  if(a==='toCo'){S.payErr='';S.pay='expired';return go('co');}
  if(a==='back')return go('pd');
+ if(a==='toPay3'){if(S.addr!=='home'){S.addr='home';L('addr_reset_on_pay_load');}return go('pay3');}
+ if(a==='toCo3')return go('co');
  if(a==='again'){S.coupon=false;S.qty=1;S.seller='A';return go(S.task==='d3'?'co':'pd');}
  if(a==='addr'){openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="adT"><h3 id="adT">배송지 선택</h3>${Object.entries(ADDR).map(([k,v])=>`<div class="hit"><div><b>${v.nick}</b><div class="ln">${v.name} · ${v.line}</div></div><button class="btn" data-act="pickAddr" data-id="${k}">선택</button></div>`).join('')}<button class="btn w" data-act="close" data-key="ad">닫기</button></div>`,'ad');return;}
  if(a==='pickAddr'){S.addr=b.dataset.id;L('addr',{v:S.addr});closeModal('ad');return render();}
  if(a==='pay'){
-  if(S.task==='d3'&&S.pay==='expired'){S.payErr='한빛카드는 유효기간이 지났어요. 다른 결제수단을 골라 주세요.';L('pay_expired');return render();}
   let o;
   if(S.task==='d1')o={color:S.color,coupon:S.coupon,total:d1price(),desc:`${P1.name} · ${S.color} × 1`};
   else if(S.task==='d2'){const s=sel2();o={seller:s.id,qty:S.qty,total:s.price*S.qty,arrive:arrive(s,S.qty),desc:`연말 선물 세트 (${s.name}) × ${S.qty}`};}
