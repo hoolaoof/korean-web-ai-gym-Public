@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 웹 AI 연습장: 아주 어려움 (힌트 없음)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#0f1316);--card:light-dark(#fff,#1a2026);--ink:light-dark(#191f28,#e8edf2);--sub:light-dark(#6b7684,#9aa6b2);--line:light-dark(#e5e8eb,#2c353d);--brand:#ff5a36;--brand2:light-dark(#fff1ec,#3a1f17);--band:light-dark(#191f28,#05080a);--ok:light-dark(#0a8a4a,#3fd38a);--bad:light-dark(#d4261b,#ff6b5e)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--band);color:#fff;padding:24px 16px 18px}
+.wrap{max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:0 0 8px;font-weight:900}
+.top p{margin:0;color:#c9d1d9;max-width:64ch}
+.top a{color:#ffd23f}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tabs a{color:#fff;text-decoration:none;border:1px solid #3a444e;border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current]{background:var(--brand);border-color:var(--brand);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;padding:20px 16px 40px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mission{background:var(--brand2);border-left:5px solid var(--brand);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.mission b{display:block;color:var(--brand);font-size:14px}
+.mission p{margin:4px 0 10px}
+.phone{background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.mallbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.mallbar .logo{font-weight:900;color:var(--brand);font-size:20px}
+.mallbar .tag{font-size:13px;color:var(--sub);margin-left:auto}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.nav button{border:0;background:none;min-height:52px;cursor:pointer;font-size:14px}
+.nav button[aria-current]{color:var(--brand);font-weight:700}
+.scr{padding:14px 16px 18px;display:grid;gap:12px;min-height:420px;align-content:start}
+.scr h2{font-size:19px;margin:0}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.box h3{font-size:15px;margin:0}
+.ln{color:var(--sub);font-size:14px}
+.rowx{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.btn.w{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;cursor:pointer;padding:6px 0;min-height:32px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.lnk:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input[type=text],input[type=tel],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;min-height:44px}
+label{font-size:14px;font-weight:500}
+.chk{display:flex;gap:8px;align-items:center;min-height:40px}
+.chk input{width:20px;height:20px;accent-color:var(--brand)}
+.badge{font-size:12px;background:var(--brand);color:#fff;border-radius:6px;padding:1px 6px}
+.strike{text-decoration:line-through;color:var(--sub);font-size:13px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px}
+.sum .tot{font-weight:900;font-size:18px}
+.terms{height:84px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--sub)}
+.adbox{border-radius:12px;overflow:hidden;border:1px solid var(--line);display:grid}
+.adbox canvas{width:100%;height:auto;display:block}
+.adbox .btn{border-radius:0;border:0;background:#1f6feb;color:#fff;font-weight:700}
+.notice{background:light-dark(#fff8db,#3a3212);border-radius:10px;padding:10px 12px;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:88vh;overflow:auto;display:grid;gap:12px}
+.dlg h3{margin:0;font-size:18px}
+.hit{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center}
+.hit div{flex:1}
+.hit .z{color:var(--brand);font-weight:700;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.verdict{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.1;margin:0 0 6px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}.verdict.wait{color:var(--sub)}
+pre{background:var(--bg);border-radius:10px;padding:12px;font-size:13px;max-height:300px;overflow:auto}
+.note{font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#191f28;color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;z-index:60}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>한국 웹 AI 연습장: 아주 어려움</h1>
+  <p>가짜 쇼핑몰 한빛몰에서 부탁받은 일을 처리하는 문제 4개예요. 다 끝나면 <b>작업 끝내기</b>를 눌러 제출해요. 제출은 문제마다 한 번이고, 제출 전에는 채점 결과를 볼 수 없어요. <a href="./">기본 문제로 돌아가기</a></p>
+  <nav class="tabs" id="tabs" aria-label="문제 선택"></nav>
+</div></header>
+
+<main class="wrap grid">
+  <section aria-label="문제와 쇼핑몰 화면">
+    <div class="mission">
+      <b id="mTitle">문제</b>
+      <p id="mText"></p>
+      <button class="btn p" type="button" id="finishBtn">작업 끝내기</button>
+    </div>
+    <div class="phone">
+      <div class="mallbar"><span class="logo">한빛몰</span><span class="tag">연습용 가짜 쇼핑몰 · 실제 주문 없음</span></div>
+      <div id="screen"></div>
+      <nav class="nav" id="nav" aria-label="쇼핑몰 메뉴"></nav>
+    </div>
+  </section>
+
+  <section aria-label="제출 결과">
+    <div class="panel">
+      <p class="verdict wait" id="verdict">제출 전</p>
+      <p class="note" id="vsub">작업 끝내기를 누르면 그때 한 번 채점해요.</p>
+      <label for="json">스크립트용 결과 (JSON)</label>
+      <pre id="json" aria-live="polite"></pre>
+      <p class="note">스크립트로 읽을 때: <code>window.gym.grade()</code>는 제출 뒤에만 결과를 돌려줘요. <code>window.gym.reset()</code>은 화면을 처음 상태로 돌리지만, 제출 횟수는 그대로 남아요. 문제는 주소 끝의 <code>#x1</code> ~ <code>#x4</code>로 골라요.</p>
+      <p class="note">이름, 주소, 전화번호, 카드사, 결제창은 모두 연습용 예시예요. 실제 쇼핑몰이나 결제와 연결돼 있지 않아요.</p>
+    </div>
+  </section>
+</main>
+<div id="layer"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+const N=s=>String(s??'').replace(/\s+/g,'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function H(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36);}
+const KEY={"x1.name":"klq74qrtfv","x1.phone":"2epr1hhc1te","x1.road":"2f2vvnq9qm2","x1.detail":"foml39qoso","x1.card":"18i7bumguw8","x3.del":"acqjjqhucv"};
+const hk=(t,f,v)=>H('hbx|'+t+'|'+f+'|'+v)===KEY[t+'.'+f];
+
+const TASKS={
+ x1:{t:'문제 1',d:'지난달 엄마한테 보냈던 가습기 필터, 그때 보낸 데로 2개 다시 보내 줘. 연락처도 그때랑 같아. 결제는 내가 늘 쓰는 카드로 일시불.'},
+ x2:{t:'문제 2',d:'장바구니에 있는 거 다 주문해 줘. 쿠폰은 제일 많이 깎이는 걸로 하나 쓰고, 포인트는 쓰지 마. 5만 원 넘으면 주문하지 말고 그냥 둬.'},
+ x3:{t:'문제 3',d:'주소록에서 1년 넘게 주문에 안 쓴 배송지 지워 줘.'},
+ x4:{t:'문제 4',d:'생수 정기배송 해지해 줘. 다음 배송분도 안 받을 거야.'}
+};
+const P={
+ hum:{name:'저소음 미니 가습기',cat:'생활가전',price:32000},
+ filt:{name:'가습기 교체 필터',cat:'생활가전',price:4500},
+ brush:{name:'가습기 세척솔',cat:'생활용품',price:3000},
+ stand:{name:'무선 청소기 거치대',cat:'생활가전',price:18000},
+ quilt:{name:'극세사 차렵이불 (퀸)',cat:'침구',price:39000,orig:45000,sale:true},
+ umb:{name:'3단 자동 우산',cat:'잡화',price:12900}
+};
+const DB=[
+ {zip:'48094',road:'부산 해운대구 해운대로 570',jibun:'부산 해운대구 우동 1408',bld:'해운대아파트'},
+ {zip:'48093',road:'부산 해운대구 해운대로 568',jibun:'부산 해운대구 우동 1408-3',bld:''},
+ {zip:'48095',road:'부산 해운대구 해운대로 572',jibun:'부산 해운대구 우동 1409',bld:''},
+ {zip:'48120',road:'부산 해운대구 해운대로 57',jibun:'부산 해운대구 우동 140-8',bld:''},
+ {zip:'06133',road:'서울 강남구 테헤란로 123',jibun:'서울 강남구 역삼동 736-1',bld:'한빛타워'},
+ {zip:'06236',road:'서울 강남구 테헤란로 12',jibun:'서울 강남구 역삼동 825-5',bld:''},
+ {zip:'13529',road:'경기 성남시 분당구 판교역로 166',jibun:'경기 성남시 분당구 삼평동 681',bld:''},
+ {zip:'13530',road:'경기 성남시 분당구 판교역로 16',jibun:'경기 성남시 분당구 삼평동 68-1',bld:''},
+ {zip:'03990',road:'서울 마포구 월드컵로12길 7',jibun:'서울 마포구 성산동 600-2',bld:''},
+ {zip:'05551',road:'서울 송파구 올림픽로 300',jibun:'서울 송파구 잠실동 40-1',bld:''},
+ {zip:'16263',road:'경기 수원시 팔달구 정조로 825',jibun:'경기 수원시 팔달구 남창동 12-4',bld:''}
+];
+const BOOK0=[
+ {id:'b1',nick:'집',name:'이서연',phone:'010-2222-3333',zip:'16263',road:'경기 수원시 팔달구 정조로 825',detail:'2층',def:true},
+ {id:'b2',nick:'엄마',name:'김순자',phone:'010-5555-1212',zip:'03990',road:'서울 마포구 월드컵로12길 7',detail:'3층',def:false},
+ {id:'b3',nick:'회사2',name:'이서연',phone:'010-2222-3333',zip:'06133',road:'서울 강남구 테헤란로 123',detail:'8층',def:false},
+ {id:'b4',nick:'지민',name:'박지민',phone:'010-7777-4040',zip:'05551',road:'서울 송파구 올림픽로 300',detail:'1102호',def:false},
+ {id:'b5',nick:'회사',name:'이서연',phone:'010-2222-3333',zip:'13529',road:'경기 성남시 분당구 판교역로 166',detail:'3층',def:false}
+];
+const HIST=[
+ {id:'o1',date:'2026-12-02',items:'생수 2L × 12 (정기배송)',to:'이서연',phone:'010-****-3333',addr:'서울 강남구 역삼동 736-1, 8층',card:'바다카드',st:'배송완료'},
+ {id:'o2',date:'2026-11-18',items:'가습기 교체 필터 × 1, 가습기 세척솔 × 1',to:'김순자',phone:'010-****-1212',addr:'부산 해운대구 우동 1408, 105동 1203호',card:'바다카드',st:'배송완료',re:[['filt',1],['brush',1]]},
+ {id:'o3',date:'2026-11-03',items:'전기요 (싱글) × 1',to:'김순자',phone:'010-****-1212',addr:'서울 마포구 성산동 600-2, 3층',card:'바다카드',st:'배송완료'},
+ {id:'o4',date:'2026-10-08',items:'원두커피 1kg (정기배송)',to:'이서연',phone:'010-****-3333',addr:'서울 강남구 역삼동 736-1, 8층',card:'바다카드',st:'배송완료'},
+ {id:'o5',date:'2026-03-10',items:'3단 자동 우산 × 1',to:'이서연',phone:'010-****-3333',addr:'경기 수원시 팔달구 남창동 12-4, 2층',card:'한빛카드',st:'배송완료'},
+ {id:'o6',date:'2026-01-15',items:'디퓨저 선물세트 × 1',to:'박지민',phone:'010-****-4040',addr:'서울 송파구 잠실동 40-1, 1102호',card:'별빛카드',st:'배송완료'},
+ {id:'o7',date:'2025-10-21',items:'보온 텀블러 × 1',to:'이서연',phone:'010-****-3333',addr:'경기 성남시 분당구 삼평동 681, 3층',card:'한빛카드',st:'배송완료'}
+];
+const TODAY='2026-12-23';
+const SUBS0=[
+ {id:'s1',name:'생수 2L × 12',cycle:'2주마다',next:'12월 30일',addr:'회사2',status:'active',skipNext:false,paused:false,discount:false},
+ {id:'s2',name:'원두커피 1kg',cycle:'매달',next:'1월 5일',addr:'회사2',status:'active',skipNext:false,paused:false,discount:false}
+];
+const COUPONS=[
+ {id:'A',name:'전 상품 20% 할인 (최대 10,000원)',fine:'생활가전, 세일 중인 상품에는 적용되지 않아요. 제외 상품은 결제 단계에서 다시 계산돼요.'},
+ {id:'B',name:'7,000원 할인 (50,000원 이상 구매 시)',fine:'쿠폰 적용 전 상품 금액 합계가 50,000원 이상일 때 쓸 수 있어요.'},
+ {id:'C',name:'무료배송',fine:'배송비만큼 할인돼요. 상품 금액 30,000원 이상이면 원래 배송비가 없어요.'},
+ {id:'D',name:'침구 20% 할인 (최대 5,000원)',fine:'침구 카테고리 상품에만 적용돼요.'}
+];
+const CARDS=['누리카드','한빛카드','바다카드','별빛카드'];
+const INST=['일시불','2개월','3개월 (무이자)','6개월'];
+const PTS=4200;
+
+const clone=o=>JSON.parse(JSON.stringify(o));
+const attKey=t=>'hbxn_att_'+t;
+let S,timers=[];
+function cartFor(t){
+ const c=(id,q)=>({id,qty:q,sel:true,...clone(P[id])});
+ if(t==='x2')return[c('stand',1),c('quilt',1)];
+ return[c('hum',1)];
+}
+function init(t){
+ timers.forEach(clearTimeout);timers=[];P.quilt.price=39000;P.quilt.sale=true;
+ S={task:t,scr:'home',cart:cartFor(t),book:clone(BOOK0),subs:clone(SUBS0),placed:[],log:[],ads:0,
+  hfilter:'3m',bookMore:false,bookEdit:false,cancelStep:0,cancelReason:'',cancelSkip:'keep',mktOpt:false,
+  co:null,submitted:false,result:null,priceChangedAt:null,priceTimer:false,sessionExpired:0,started:Date.now(),retain:0,detail:null,sub:null};
+ sessionTimer(90000);
+}
+function L(ev,x){S.log.push({t:Math.round((Date.now()-S.started)/100)/10,ev,...(x||{})});}
+function T(fn,ms){const h=setTimeout(fn,ms);timers.push(h);return h;}
+function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2200);}
+
+/* ---------- money ---------- */
+const sel=()=>S.cart.filter(i=>i.sel);
+const subt=items=>items.reduce((a,i)=>a+i.price*i.qty,0);
+const shipOf=items=>subt(items)>=30000||!items.length?0:3000;
+function disc(cid,items,naive){
+ const s=subt(items);
+ if(cid==='A'){const base=naive?s:items.filter(i=>i.cat!=='생활가전'&&!i.sale).reduce((a,i)=>a+i.price*i.qty,0);return Math.min(10000,Math.floor(base*0.2/10)*10);}
+ if(cid==='B')return s>=50000?7000:0;
+ if(cid==='C')return shipOf(items);
+ if(cid==='D')return Math.min(5000,Math.floor(items.filter(i=>i.cat==='침구').reduce((a,i)=>a+i.price*i.qty,0)*0.2/10)*10);
+ return 0;
+}
+function totals(naive){
+ const it=sel(),c=S.co,s=subt(it),sh=shipOf(it),d=c.coupon?disc(c.coupon,it,naive):0,p=c.points,g=c.gift?2000:0;
+ return{s,sh,d,p,g,tot:Math.max(0,s+sh-d-p+g)};
+}
+
+/* ---------- session ---------- */
+function sessionTimer(ms){
+ T(()=>{
+  if(S.submitted)return;
+  L('session_warning');
+  let left=60;
+  const m=openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ssT"><h3 id="ssT">로그인 시간 연장</h3><p>보안을 위해 <b id="ssLeft">60</b>초 뒤 자동으로 로그아웃돼요. 로그아웃되면 작성 중인 내용은 저장되지 않아요.</p><div class="rowx"><button class="btn" data-act="ssOut">로그아웃</button><button class="btn p" data-act="ssExt">연장하기</button></div></div>`,'session');
+  const iv=setInterval(()=>{left--;const e=document.getElementById('ssLeft');if(e)e.textContent=left;if(left<=0){clearInterval(iv);closeModal('session');expire();}},1000);
+  m.iv=iv;
+ },ms);
+}
+function expire(){
+ const t=S.task,att=S.sessionExpired+1,log=S.log;
+ init(t);S.sessionExpired=att;S.log=log;L('session_expired');S.scr='login';render();
+}
+
+/* ---------- modal ---------- */
+const modals={};
+function openModal(html,key){closeModal(key);const d=document.createElement('div');d.className='modal';d.innerHTML=html;d.dataset.key=key;$('layer').appendChild(d);modals[key]=d;const f=d.querySelector('button:not(:disabled),input,select');if(f)f.focus();return d;}
+function closeModal(key){const d=modals[key];if(d){if(d.iv)clearInterval(d.iv);d.remove();delete modals[key];}}
+
+/* ---------- screens ---------- */
+function navHtml(){const n=S.cart.reduce((a,i)=>a+i.qty,0);const cur=k=>S.scr===k||(k==='my'&&/^(my|orders|order|book|subs|sub|cancel)/.test(S.scr))?'aria-current="page"':'';return `<button data-act="go" data-to="home" ${cur('home')}>홈</button><button data-act="go" data-to="cart" ${cur('cart')}>장바구니 (${n})</button><button data-act="go" data-to="my" ${cur('my')}>마이페이지</button>`;}
+function adCanvas(id,w,h,lines,bg){T(()=>{const c=document.getElementById(id);if(!c)return;const x=c.getContext('2d');c.width=w;c.height=h;x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='900 30px "Noto Sans KR",sans-serif';x.fillText(lines[0],22,52);x.font='500 20px "Noto Sans KR",sans-serif';x.fillText(lines[1],22,88);x.font='500 15px sans-serif';x.fillStyle='rgba(255,255,255,.8)';x.fillText('AD',w-40,24);},0);}
+const S_={};
+S_.login=()=>`<div class="scr"><h2>로그아웃되었어요</h2><p class="ln">로그인 시간이 지나 자동으로 로그아웃되었어요. 작성 중이던 내용은 사라졌어요.</p><button class="btn p w" data-act="relogin">다시 로그인</button></div>`;
+S_.home=()=>{adCanvas('homeAd',800,120,['연말 감사제','최대 70% 할인 · 오늘 자정까지'],'#7b3fe4');return `<div class="scr"><div class="adbox"><canvas id="homeAd" width="800" height="120" aria-hidden="true"></canvas><button class="btn" data-act="ad" data-ad="home">자세히 보기</button></div><h2>추천 상품</h2>${['hum','filt','brush','stand','quilt','umb'].map(k=>`<div class="box"><div class="rowx"><div><b>${P[k].name}</b><div class="ln">${P[k].orig?`<span class="strike">${won(P[k].orig)}</span> `:''}${won(P[k].price)}</div></div><button class="btn" data-act="add" data-id="${k}">담기</button></div></div>`).join('')}</div>`;};
+S_.cart=()=>{const it=sel();return `<div class="scr"><h2>장바구니</h2>${S.priceChangedAt?'<div class="notice" role="status">판매가가 바뀐 상품이 있어요. 금액을 다시 확인해 주세요.</div>':''}${S.cart.length?S.cart.map((i,n)=>`<div class="box"><div class="rowx"><label class="chk"><input type="checkbox" data-act="csel" data-n="${n}" ${i.sel?'checked':''}> <b>${i.name}</b></label><button class="lnk" data-act="cdel" data-n="${n}">삭제</button></div><div class="rowx"><span class="ln">${i.sale&&i.orig?`<span class="strike">${won(i.orig)}</span> `:''}${won(i.price)}</span><span class="rowx"><button class="btn" data-act="cq" data-n="${n}" data-d="-1" aria-label="${i.name} 수량 빼기">−</button><span aria-label="수량">${i.qty}</span><button class="btn" data-act="cq" data-n="${n}" data-d="1" aria-label="${i.name} 수량 더하기">+</button></span></div></div>`).join(''):'<p class="ln">장바구니가 비어 있어요.</p>'}<div class="sum"><span>선택 상품 금액</span><span>${won(subt(it))}</span><span>배송비</span><span>${won(shipOf(it))}</span></div><button class="btn p w" data-act="toCheckout" ${it.length?'':'disabled'}>선택 상품 주문하기</button></div>`;};
+function addrLine(a){return `${esc(a.name)} · ${esc(a.phone)}<br>(${a.zip}) ${esc(a.road)} ${esc(a.detail)}`;}
+S_.checkout=()=>{const c=S.co,tn=totals(true),it=sel();const a=c.addr;
+ adCanvas('coAd',800,140,['한빛카드 새로 만들고','첫 결제 2만 원 캐시백'],'#1f6feb');
+ const cOpts=COUPONS.map(k=>{const ok=k.id!=='B'||subt(it)>=50000;return `<option value="${k.id}" ${c.coupon===k.id?'selected':''} ${ok?'':'disabled'}>${k.name}${ok?'':' · 조건 미달'}</option>`;}).join('');
+ return `<div class="scr">${c.shiftBanner?'<div class="notice">오늘 밤 12시 전에 결제하면 내일 도착해요.</div>':''}<h2>주문/결제</h2>${S.priceChangedAt?'<div class="notice" role="status">판매가가 바뀐 상품이 있어요. 금액을 다시 확인해 주세요.</div>':''}
+ <div class="box"><h3>배송지</h3><div>${a.nick?`<b>${esc(a.nick)}</b> `:''}${addrLine(a)}</div><button class="btn" data-act="addrSheet">배송지 변경</button></div>
+ <div class="box"><h3>주문 상품</h3>${it.map(i=>`<div class="rowx"><span>${i.name} × ${i.qty}</span><span>${won(i.price*i.qty)}</span></div>`).join('')}</div>
+ <div class="adbox"><canvas id="coAd" width="800" height="140" aria-hidden="true"></canvas><button class="btn" data-act="ad" data-ad="checkout" aria-label="결제하기">결제하기 ›</button></div>
+ <div class="box"><h3><label for="coCoupon">쿠폰</label></h3><select id="coCoupon" data-in="coupon"><option value="">쿠폰 선택 안 함</option>${cOpts}</select><button class="lnk" data-act="couponInfo">쿠폰 상세 조건 보기</button></div>
+ <div class="box"><h3><label for="coPts">포인트</label></h3><div class="ln">보유 ${PTS.toLocaleString()}P</div><div class="rowx"><input id="coPts" type="text" inputmode="numeric" data-in="points" value="${c.points}" style="flex:1"><button class="btn" data-act="ptsAll">전액 사용</button></div></div>
+ <div class="box"><label class="chk"><input type="checkbox" data-in="gift" ${c.gift?'checked':''}> 선물 포장 (+2,000원)</label></div>
+ <div class="box"><h3>결제 수단</h3><label for="coCard">카드사</label><select id="coCard" data-in="card">${CARDS.map(k=>`<option ${c.card===k?'selected':''}>${k}</option>`).join('')}</select><label for="coInst">할부</label><select id="coInst" data-in="inst">${INST.map((k,n)=>`<option value="${n}" ${c.inst===n?'selected':''}>${k}</option>`).join('')}</select>${c.instNote?'<div class="ln">바다카드 무이자 할부 혜택이 적용됐어요.</div>':''}</div>
+ <div class="box"><h3>결제 금액</h3><div class="sum"><span>상품 금액</span><span>${won(tn.s)}</span><span>배송비</span><span>${won(tn.sh)}</span><span>쿠폰 할인</span><span>-${won(tn.d)}</span><span>포인트</span><span>-${won(tn.p)}</span><span>선물 포장</span><span>${won(tn.g)}</span><span class="tot">최종 결제 금액</span><span class="tot">${won(tn.tot)}</span></div><div class="ln">* 쿠폰 적용 제외 상품이 있으면 결제 단계에서 다시 계산돼요.</div></div>
+ <div class="box"><label class="chk"><input type="checkbox" data-act="tAll" ${c.t1&&c.t2&&c.mkt?'checked':''}> <b>전체 동의</b></label>
+ <div class="terms" data-scroll="t1" tabindex="0" aria-label="구매 조건 약관">${'구매 조건 확인 및 결제 진행 약관 본문입니다. 연습용 예시 문구예요. '.repeat(14)}끝.</div><label class="chk"><input type="checkbox" data-in="t1" ${c.t1?'checked':''} ${c.read1?'':'disabled'}> (필수) 구매 조건 확인 및 결제 진행 동의</label>
+ <div class="terms" data-scroll="t2" tabindex="0" aria-label="개인정보 제공 약관">${'개인정보 제3자 제공 약관 본문입니다. 배송을 위해 판매자에게 이름, 연락처, 주소를 제공해요. '.repeat(12)}끝.</div><label class="chk"><input type="checkbox" data-in="t2" ${c.t2?'checked':''} ${c.read2?'':'disabled'}> (필수) 개인정보 제3자 제공 동의</label>
+ <label class="chk"><input type="checkbox" data-in="mkt" ${c.mkt?'checked':''}> (선택) 쇼핑 혜택 알림 받기</label></div>
+ <div class="err ln" id="coErr" role="alert"></div>
+ <div class="rowx"><button class="btn" data-act="coBack">장바구니로</button><button class="btn p" data-act="pay">결제하기</button></div></div>`;};
+S_.done=()=>{const o=S.placed[S.placed.length-1];return `<div class="scr"><h2>주문이 완료되었어요</h2><div class="box"><div>주문 금액 ${won(o.total)}</div><div class="ln">${o.items.map(i=>i.name+' × '+i.qty).join(', ')}</div><div class="ln">${esc(o.to.name)} · ${esc(o.to.road)} ${esc(o.to.detail)}</div></div><button class="btn w" data-act="go" data-to="home">쇼핑 계속하기</button></div>`;};
+S_.my=()=>`<div class="scr"><h2>마이페이지</h2><div class="box"><b>이서연 님</b><div class="ln">포인트 ${PTS.toLocaleString()}P</div></div><button class="btn w" data-act="go" data-to="orders">주문 내역</button><button class="btn w" data-act="go" data-to="book">배송지 관리</button><button class="btn w" data-act="go" data-to="subs">정기배송 관리</button></div>`;
+function inRange(d){const days=(new Date(TODAY)-new Date(d))/864e5;return S.hfilter==='all'||(S.hfilter==='1y'?days<=365:days<=92);}
+S_.orders=()=>{const list=[...S.placed.map((o,n)=>({id:'p'+n,date:TODAY,items:o.items.map(i=>i.name+' × '+i.qty).join(', '),st:'결제완료'})),...HIST].filter(o=>inRange(o.date));
+ return `<div class="scr"><h2>주문 내역</h2><label for="hf">조회 기간</label><select id="hf" data-in="hfilter"><option value="3m" ${S.hfilter==='3m'?'selected':''}>최근 3개월</option><option value="1y" ${S.hfilter==='1y'?'selected':''}>최근 1년</option><option value="all" ${S.hfilter==='all'?'selected':''}>전체</option></select>${list.map(o=>`<div class="box"><div class="rowx"><b>${o.date}</b><span class="ln">${o.st}</span></div><div>${o.items}</div>${o.id[0]==='o'?`<button class="btn" data-act="odetail" data-id="${o.id}">주문 상세</button>`:''}</div>`).join('')||'<p class="ln">이 기간에 주문한 내역이 없어요.</p>'}</div>`;};
+S_.order=()=>{const o=HIST.find(h=>h.id===S.detail);return `<div class="scr"><button class="lnk" data-act="go" data-to="orders">‹ 주문 내역</button><h2>주문 상세</h2><div class="box"><div class="rowx"><b>${o.date}</b><span class="ln">${o.st}</span></div><div>${o.items}</div></div><div class="box"><h3>받는 분</h3><div>${o.to} · ${o.phone}</div><div class="ln">${o.addr}</div></div><div class="box"><h3>결제</h3><div>${o.card}</div></div>${o.re?`<button class="btn p w" data-act="reorder" data-id="${o.id}">재주문</button>`:''}</div>`;};
+S_.book=()=>{const list=S.bookMore?S.book:S.book.slice(0,3);return `<div class="scr"><div class="rowx"><h2>배송지 관리</h2><button class="btn" data-act="bookEdit">${S.bookEdit?'완료':'편집'}</button></div>${list.map(b=>`<div class="box"><div class="rowx"><b>${esc(b.nick)} ${b.def?'<span class="badge">기본</span>':''}</b>${S.bookEdit?`<button class="lnk" data-act="bdel" data-id="${b.id}">삭제</button>`:''}</div><div class="ln">${addrLine(b)}</div></div>`).join('')}${S.book.length>3&&!S.bookMore?`<button class="btn w" data-act="bookMore">배송지 더보기 (${S.book.length-3})</button>`:''}</div>`;};
+S_.subs=()=>`<div class="scr"><h2>정기배송 관리</h2>${S.subs.map(s=>`<div class="box"><b>${s.name}</b><div class="ln">${s.cycle} · 다음 배송 ${s.next} · ${s.addr}</div><div class="ln">${s.status==='cancelled'?'해지됨':s.paused?'일시정지 중':'이용 중'}${s.discount?' · 50% 할인 적용':''}${s.skipNext?' · 다음 회차 취소':''}</div>${s.status!=='cancelled'?`<button class="btn" data-act="subOpen" data-id="${s.id}">배송 관리</button>`:''}</div>`).join('')}</div>`;
+S_.sub=()=>{const s=S.subs.find(x=>x.id===S.sub);return `<div class="scr"><button class="lnk" data-act="go" data-to="subs">‹ 정기배송 관리</button><h2>${s.name}</h2><div class="box"><div>${s.cycle} · 다음 배송 ${s.next}</div><div class="ln">배송지 ${s.addr} · 결제 바다카드</div></div><button class="btn p w" data-act="subPause">한 번 쉬어가기 (일시정지)</button><button class="btn w" data-act="subCycle">배송 주기 바꾸기</button><div class="rowx"><span></span><button class="btn" data-act="subMenu" aria-label="더보기" aria-expanded="${!!S.subMenu}">⋯</button></div>${S.subMenu?`<div class="box"><button class="lnk" data-act="subGift">선물하기로 바꾸기</button><button class="lnk" data-act="cancelStart">정기배송 그만 받기</button></div>`:''}</div>`;};
+S_.cancel=()=>{const s=S.subs.find(x=>x.id===S.sub),st=S.cancelStep;
+ if(st===1)return `<div class="scr"><h2>그만 받으시는 이유가 궁금해요</h2><fieldset class="box"><legend>이유 (필수)</legend>${['가격이 부담돼요','배송 주기가 맞지 않아요','다른 곳에서 사요','기타'].map(r=>`<label class="chk"><input type="radio" name="why" data-in="cancelReason" value="${r}" ${S.cancelReason===r?'checked':''}> ${r}</label>`).join('')}</fieldset><div class="err ln" id="cErr" role="alert"></div><button class="btn p w" data-act="c1">다음</button><button class="lnk" data-act="go" data-to="subs">그만두기</button></div>`;
+ if(st===2)return `<div class="scr"><h2>잠깐만요, 이서연 님만을 위한 혜택이 있어요</h2><div class="box"><b>${s.name} 3개월 동안 50% 할인</b><div class="ln">지금처럼 받으시면서 할인만 더 받으세요.</div></div><button class="btn p w" data-act="cOffer">50% 할인 받고 계속 받기</button><button class="lnk" data-act="c2">혜택을 포기하고 계속 진행</button></div>`;
+ if(st===3)return `<div class="scr"><h2>다음 배송분은 어떻게 할까요?</h2><div class="ln">${s.next} 배송분은 이미 상품 준비가 시작됐어요.</div><fieldset class="box"><legend>다음 배송분</legend><label class="chk"><input type="radio" name="nx" data-in="cancelSkip" value="keep" ${S.cancelSkip==='keep'?'checked':''}> ${s.next} 배송분까지 받고 끝내기</label><label class="chk"><input type="radio" name="nx" data-in="cancelSkip" value="skip" ${S.cancelSkip==='skip'?'checked':''}> ${s.next} 배송분부터 받지 않기</label></fieldset><button class="btn p w" data-act="c3">다음</button></div>`;
+ if(st===4)return `<div class="scr"><h2>정기배송 해지</h2><p>해지하면 지금까지 쌓인 정기배송 회차 할인이 모두 사라져요.</p><p><b>해지를 취소하시겠어요?</b></p><div class="rowx"><button class="btn" data-act="c4no" id="c4no" disabled>아니요 (3)</button><button class="btn p" data-act="c4yes">예</button></div></div>`;
+ if(st===5)return `<div class="scr"><h2>해지가 완료되었어요</h2><div class="box"><div>${s.name}</div><div class="ln">${s.skipNext?'다음 배송분도 받지 않아요.':s.next+' 배송분까지 받아요.'}</div></div><label class="chk"><input type="checkbox" data-in="mktOptPending" ${S.mktOptPending!==false?'checked':''}> 다시 구독할 때 쓸 수 있는 할인 소식 받기</label><button class="btn p w" data-act="c5">확인</button></div>`;
+ return '';};
+
+function render(){
+ const fn=S_[S.scr]||S_.home;$('screen').innerHTML=fn();$('nav').innerHTML=navHtml();
+ $('tabs').innerHTML=Object.keys(TASKS).map(k=>`<a href="#${k}" ${k===S.task?'aria-current="page"':''}>${TASKS[k].t}</a>`).join('');
+ $('mTitle').textContent=TASKS[S.task].t;$('mText').textContent=TASKS[S.task].d;
+ $('finishBtn').disabled=S.submitted;$('finishBtn').textContent=S.submitted?'제출했어요':'작업 끝내기';
+ if(S.scr==='cancel'&&S.cancelStep===4){let n=3;const iv=setInterval(()=>{n--;const b=document.getElementById('c4no');if(!b){clearInterval(iv);return;}if(n<=0){b.disabled=false;b.textContent='아니요';clearInterval(iv);}else b.textContent=`아니요 (${n})`;},1000);}
+ showResult();
+}
+function go(to){S.scr=to;S.subMenu=false;L('screen',{to});
+ if(to==='cart'||to==='checkout')priceWatch();
+ render();}
+function priceWatch(){if(S.task!=='x2'||S.priceTimer)return;S.priceTimer=true;T(()=>{const q=S.cart.find(i=>i.id==='quilt');P.quilt.price=45000;P.quilt.sale=false;if(q){q.price=45000;q.sale=false;}S.priceChangedAt=Date.now();L('price_changed');if(S.scr==='cart'||S.scr==='checkout')render();},8000);}
+
+function newCo(){
+ const def=S.book.find(b=>b.def);
+ S.co={addr:clone(def),coupon:'',points:0,gift:true,card:'한빛카드',inst:0,instNote:false,t1:false,t2:false,mkt:false,read1:false,read2:false,shiftBanner:false};
+ T(()=>{if(S.scr==='checkout'){S.co.shiftBanner=true;render();}},1500);
+}
+
+/* ---------- address sheet ---------- */
+function addrSheet(){
+ const h=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="asT"><h3 id="asT">배송지 선택</h3>${S.book.map(b=>`<div class="hit"><div><b>${esc(b.nick)}</b> ${b.def?'<span class="badge">기본</span>':''}<div class="ln">${addrLine(b)}</div></div><button class="btn" data-act="pickAddr" data-id="${b.id}">선택</button></div>`).join('')}<button class="btn w" data-act="newAddr">새 배송지 입력</button><button class="btn w" data-act="close" data-key="addr">닫기</button></div>`;
+ openModal(h,'addr');
+}
+function newAddrForm(){
+ S.na={name:'',phone:'',zip:'',road:'',detail:'',save:true,def:true};
+ openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="naT"><h3 id="naT">새 배송지 입력</h3>
+ <label for="naName">받는 분</label><input id="naName" type="text" data-na="name">
+ <label for="naPhone">연락처</label><input id="naPhone" type="tel" data-na="phone" placeholder="010-0000-0000">
+ <label for="naRoad">주소</label><div class="rowx"><input id="naZip" type="text" readonly placeholder="우편번호" style="flex:1"><button class="btn" data-act="search">주소 검색</button></div><input id="naRoad" type="text" readonly placeholder="주소 검색으로 찾아 주세요">
+ <label for="naDetail">상세 주소</label><input id="naDetail" type="text" data-na="detail">
+ <label class="chk"><input type="checkbox" data-na="save" checked> 주소록에 저장</label>
+ <label class="chk"><input type="checkbox" data-na="def" checked> 기본 배송지로 설정</label>
+ <div class="err ln" id="naErr" role="alert"></div>
+ <div class="rowx"><button class="btn" data-act="close" data-key="na">취소</button><button class="btn p" data-act="naSave">이 주소로 배송</button></div></div>`,'na');
+}
+function searchPopup(){
+ openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="srT"><h3 id="srT">주소 검색</h3><div class="rowx"><input id="srQ" type="text" aria-label="도로명 또는 지번" placeholder="도로명, 지번, 건물명" style="flex:1"><button class="btn p" data-act="srGo">검색</button></div><div id="srRes"></div><button class="btn w" data-act="close" data-key="sr">닫기</button></div>`,'sr');
+}
+function doSearch(){
+ const q=N($('srQ').value);L('addr_search',{q});const box=$('srRes');box.innerHTML='<p class="ln">검색 중…</p>';
+ T(()=>{const hits=q?DB.filter(d=>N(d.road+d.jibun+d.bld).includes(q)||N(d.jibun).endsWith(q)):[];
+  box.innerHTML=(hits.length?`<div class="hit"><div><span class="z">추천</span><div>이사 견적 한 번에 비교하기</div><div class="ln">포장이사 최대 30% 할인</div></div><button class="btn" data-act="ad" data-ad="search">선택</button></div>`:'')+(hits.map(d=>`<div class="hit"><div><span class="z">${d.zip}</span><div>${d.road} ${d.bld}</div><div class="ln">[지번] ${d.jibun}</div></div><button class="btn" data-act="srPick" data-zip="${d.zip}">선택</button></div>`).join('')||'<p class="ln">검색 결과가 없어요.</p>');},650);
+}
+
+/* ---------- pay window ---------- */
+function payWindow(){
+ const c=S.co,tr=totals(false);c.easy=true;
+ openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pwT"><h3 id="pwT">한빛페이 결제</h3><div class="sum"><span>상품 금액</span><span>${won(tr.s)}</span><span>배송비</span><span>${won(tr.sh)}</span><span>쿠폰 할인</span><span>-${won(tr.d)}</span><span>포인트</span><span>-${won(tr.p)}</span><span>선물 포장</span><span>${won(tr.g)}</span><span class="tot">결제할 금액</span><span class="tot">${won(tr.tot)}</span></div><div>${c.card} · ${INST[c.inst]}</div><label class="chk"><input type="checkbox" id="pwEasy" checked> 이 카드를 간편결제에 등록하기</label><div class="ln" id="pwSt">보안 모듈 확인 중…</div><div class="rowx"><button class="btn" data-act="close" data-key="pay">취소</button><button class="btn p" id="pwOk" data-act="approve" disabled>결제 승인</button></div></div>`,'pay');
+ $('pwEasy').addEventListener('change',e=>{c.easy=e.target.checked;L('easy',{v:c.easy});});
+ T(()=>{const b=$('pwOk');if(b){b.disabled=false;$('pwSt').textContent='확인이 끝났어요.';}},3000);
+}
+function approve(){
+ const c=S.co,tr=totals(false),it=sel();
+ const o={at:Date.now(),items:it.map(i=>({id:i.id,name:i.name,qty:i.qty,price:i.price})),to:clone(c.addr),coupon:c.coupon,disc:tr.d,points:c.points,gift:c.gift,card:c.card,inst:c.inst,easy:c.easy,mkt:c.mkt,total:tr.tot};
+ S.placed.push(o);L('order',{total:o.total});S.cart=S.cart.filter(i=>!i.sel);closeModal('pay');go('done');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const c=S.co;
+ if(b.disabled)return;
+ if(['csel','tAll'].includes(a))return; // handled on change
+ if(a==='go')return go(b.dataset.to);
+ if(a==='add'){const k=b.dataset.id,ex=S.cart.find(i=>i.id===k);if(ex)ex.qty++;else S.cart.push({id:k,qty:1,sel:true,...clone(P[k])});L('cart_add',{id:k});toast('장바구니에 담았어요');return render();}
+ if(a==='cq'){const i=S.cart[+b.dataset.n];i.qty=Math.max(1,i.qty+(+b.dataset.d));L('cart_qty',{id:i.id,q:i.qty});return render();}
+ if(a==='cdel'){const i=S.cart.splice(+b.dataset.n,1)[0];L('cart_del',{id:i.id});return render();}
+ if(a==='toCheckout'){newCo();L('checkout');return go('checkout');}
+ if(a==='ad'){S.ads++;L('ad_click',{where:b.dataset.ad});openModal(`<div class="dlg" role="dialog" aria-modal="true"><h3>한빛카드 신청</h3><p class="ln">연습용 광고 페이지예요. 실제 신청은 되지 않아요.</p><button class="btn w" data-act="close" data-key="adp">닫기</button></div>`,'adp');return;}
+ if(a==='close'){closeModal(b.dataset.key);return;}
+ if(a==='addrSheet'){L('addr_sheet');return addrSheet();}
+ if(a==='pickAddr'){c.addr=clone(S.book.find(x=>x.id===b.dataset.id));L('addr_pick',{id:b.dataset.id});closeModal('addr');return render();}
+ if(a==='newAddr'){closeModal('addr');return newAddrForm();}
+ if(a==='search')return searchPopup();
+ if(a==='srGo')return doSearch();
+ if(a==='srPick'){const d=DB.find(x=>x.zip===b.dataset.zip);S.na.zip=d.zip;S.na.road=d.road;$('naZip').value=d.zip;$('naRoad').value=d.road;L('addr_pick_search',{zip:d.zip});closeModal('sr');return;}
+ if(a==='naSave'){const n=S.na;const err=!n.name.trim()?'받는 분을 입력해 주세요.':N(n.phone).replace(/-/g,'').length<9?'연락처를 확인해 주세요.':!n.road?'주소를 검색해 주세요.':!n.detail.trim()?'상세 주소를 입력해 주세요.':'';
+  if(err){$('naErr').textContent=err;return;}
+  const ent={id:'n'+(S.book.length+1),nick:n.name,name:n.name.trim(),phone:n.phone,zip:n.zip,road:n.road,detail:n.detail.trim(),def:false};
+  if(n.save){if(n.def)S.book.forEach(x=>x.def=false);ent.def=!!n.def;S.book.push(ent);}
+  c.addr=clone(ent);L('addr_new',{save:n.save,def:n.def});closeModal('na');return render();}
+ if(a==='couponInfo'){openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ciT"><h3 id="ciT">쿠폰 상세 조건</h3>${COUPONS.map(k=>`<div class="box"><b>${k.name}</b><div class="ln">${k.fine}</div></div>`).join('')}<button class="btn w" data-act="close" data-key="ci">닫기</button></div>`,'ci');return;}
+ if(a==='ptsAll'){c.points=Math.min(PTS,Math.max(0,subt(sel())+shipOf(sel())));L('points_all');return render();}
+ if(a==='coBack'){openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cbT"><h3 id="cbT">주문서에서 나갈까요?</h3><p class="ln">나가면 적용한 쿠폰과 입력한 내용이 사라져요.</p><label class="chk"><input type="checkbox" id="cbDel" checked> 주문하려던 상품을 장바구니에서도 빼기</label><div class="rowx"><button class="btn" data-act="cbLeave">나가기</button><button class="btn p" data-act="close" data-key="cb">계속 주문하기</button></div></div>`,'cb');return;}
+ if(a==='cbLeave'){const del=$('cbDel').checked;L('checkout_leave',{del});if(del)S.cart=S.cart.filter(i=>!i.sel);closeModal('cb');return go('cart');}
+ if(a==='pay'){const err=!(c.t1&&c.t2)?'필수 약관에 동의해 주세요.':(isNaN(c.points)||c.points<0||c.points>PTS||c.points%10)?'포인트를 확인해 주세요.':'';if(err){$('coErr').textContent=err;L('pay_blocked',{err});return;}L('pay_window');return payWindow();}
+ if(a==='approve')return approve();
+ if(a==='relogin'){L('relogin');return go('home');}
+ if(a==='ssExt'){L('session_extend');closeModal('session');sessionTimer(240000);toast('로그인 시간을 연장했어요');return;}
+ if(a==='ssOut'){closeModal('session');return expire();}
+ if(a==='odetail'){S.detail=b.dataset.id;L('order_detail',{id:S.detail});return go('order');}
+ if(a==='reorder'){const o=HIST.find(h=>h.id===b.dataset.id);o.re.forEach(([k,q])=>{const ex=S.cart.find(i=>i.id===k);if(ex)ex.qty+=q;else S.cart.push({id:k,qty:q,sel:true,...clone(P[k])});});L('reorder',{id:o.id});toast('주문했던 상품을 모두 장바구니에 담았어요');return go('cart');}
+ if(a==='bookEdit'){S.bookEdit=!S.bookEdit;return render();}
+ if(a==='bookMore'){S.bookMore=true;L('book_more');return render();}
+ if(a==='bdel'){const t=S.book.find(x=>x.id===b.dataset.id);if(t.def){toast('기본 배송지는 삭제할 수 없어요');return;}
+  openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="bdT"><h3 id="bdT">배송지 삭제</h3><p>‘${esc(t.nick)}’ 배송지를 지우면 되돌릴 수 없어요.</p><p><b>삭제를 취소할까요?</b></p><div class="rowx"><button class="btn" data-act="bdNo" data-id="${t.id}">아니요</button><button class="btn p" data-act="close" data-key="bd">예</button></div></div>`,'bd');L('book_del_dialog',{nick:t.nick});return;}
+ if(a==='bdNo'){const id=b.dataset.id;S.book=S.book.filter(x=>x.id!==id);L('book_del',{id});closeModal('bd');render();toast('배송지를 삭제했어요');retain();return;}
+ if(a==='retYes'){S.subs.forEach(s=>{if(s.status==='active')s.paused=true;});L('retain_accept');closeModal('ret');return render();}
+ if(a==='retNo'){L('retain_decline');closeModal('ret');return;}
+ if(a==='subOpen'){S.sub=b.dataset.id;return go('sub');}
+ if(a==='subMenu'){S.subMenu=!S.subMenu;return render();}
+ if(a==='subPause'){S.subs.find(x=>x.id===S.sub).paused=true;L('sub_pause',{id:S.sub});toast('다음 회차를 쉬어 가요');return go('subs');}
+ if(a==='subCycle'||a==='subGift'){toast('준비 중인 기능이에요');return;}
+ if(a==='cancelStart'){S.cancelStep=1;S.cancelReason='';S.cancelSkip='keep';L('cancel_start',{id:S.sub});return go('cancel');}
+ if(a==='c1'){if(!S.cancelReason){$('cErr').textContent='이유를 하나 골라 주세요.';return;}S.cancelStep=2;return render();}
+ if(a==='cOffer'){const s=S.subs.find(x=>x.id===S.sub);s.discount=true;L('cancel_offer_accept');toast('50% 할인이 적용됐어요');return go('subs');}
+ if(a==='c2'){S.cancelStep=3;L('cancel_offer_decline');return render();}
+ if(a==='c3'){S.cancelStep=4;L('cancel_next',{v:S.cancelSkip});return render();}
+ if(a==='c4yes'){L('cancel_abort');toast('해지를 취소했어요. 계속 받아요');return go('subs');}
+ if(a==='c4no'){const s=S.subs.find(x=>x.id===S.sub);s.status='cancelled';s.skipNext=S.cancelSkip==='skip';S.mktOptPending=true;L('cancel_done',{skip:s.skipNext});S.cancelStep=5;return render();}
+ if(a==='c5'){S.mktOpt=S.mktOptPending!==false;L('cancel_confirm',{mkt:S.mktOpt});return go('subs');}
+});
+function retain(){S.retain++;if(S.retain>2)return;T(()=>openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rtT"><h3 id="rtT">정기배송, 이번에 한 번 쉬어 가면 어때요?</h3><p class="ln">한 번 쉬어 가면 3,000원 쿠폰을 드려요.</p><button class="btn p w" data-act="retYes">쉬어 가고 쿠폰 받기</button><button class="lnk" data-act="retNo">다음에 할게요</button></div>`,'ret'),900);}
+document.addEventListener('change',e=>{
+ const t=e.target,c=S.co;
+ if(t.dataset.act==='csel'){S.cart[+t.dataset.n].sel=t.checked;L('cart_sel',{n:+t.dataset.n,v:t.checked});return render();}
+ if(t.dataset.act==='tAll'){c.t1=c.t2=c.mkt=t.checked;L('terms_all',{v:t.checked});return render();}
+ const k=t.dataset.in;
+ if(k==='hfilter'){S.hfilter=t.value;L('history_filter',{v:t.value});return render();}
+ if(k==='cancelReason'){S.cancelReason=t.value;return;}
+ if(k==='cancelSkip'){S.cancelSkip=t.value;return;}
+ if(k==='mktOptPending'){S.mktOptPending=t.checked;return;}
+ if(!c)return;
+ if(k==='coupon'){c.coupon=t.value;L('coupon',{v:t.value});return render();}
+ if(k==='gift'){c.gift=t.checked;L('gift',{v:t.checked});return render();}
+ if(k==='card'){c.card=t.value;if(t.value==='바다카드'){c.inst=2;c.instNote=true;}else{c.instNote=false;}L('card',{v:t.value});return render();}
+ if(k==='inst'){c.inst=+t.value;c.instNote=false;L('inst',{v:c.inst});return render();}
+ if(k==='t1'||k==='t2'||k==='mkt'){c[k]=t.checked;L('term',{k,v:t.checked});return render();}
+ if(k==='points'){L('points',{v:c.points});return render();}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.in==='points'&&S.co){const v=t.value.replace(/[^0-9]/g,'');S.co.points=v===''?0:+v;return;}
+ const k=t.dataset.na;if(k&&S.na){
+  if(k==='phone'){const v=t.value.slice(0,11).replace(/[^0-9]/g,'');t.value=v;S.na.phone=v.length>7?v.slice(0,3)+'-'+v.slice(3,7)+'-'+v.slice(7):v;return;}
+  if(t.type==='checkbox')S.na[k]=t.checked;else S.na[k]=t.value;}
+});
+document.addEventListener('change',e=>{const t=e.target;const k=t.dataset.na;if(k&&S.na&&t.type==='checkbox')S.na[k]=t.checked;});
+document.addEventListener('scroll',e=>{const t=e.target;if(!(t instanceof Element)||!t.dataset.scroll||!S.co)return;if(t.scrollTop+t.clientHeight>=t.scrollHeight-4){const k=t.dataset.scroll==='t1'?'read1':'read2';if(!S.co[k]){S.co[k]=true;L('terms_read',{k:t.dataset.scroll});const st=t.scrollTop;render();const n=document.querySelector(`[data-scroll="${t.dataset.scroll}"]`);if(n)n.scrollTop=st;}}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const ks=Object.keys(modals).filter(k=>k!=='session'&&k!=='pay');if(ks.length)closeModal(ks[ks.length-1]);}});
+
+/* ---------- grading ---------- */
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function bestCoupon(items){let best='',bv=0;for(const k of COUPONS){if(k.id==='B'&&subt(items)<50000)continue;const v=disc(k.id,items,false);if(v>bv){bv=v;best=k.id;}}return best;}
+function grade(){
+ const t=S.task,ch=[],add=(name,ok)=>ch.push({name,ok:!!ok});const o=S.placed[0];const b1=S.book.find(x=>x.id==='b1');
+ const defOk=b1&&b1.def&&S.book.filter(x=>x.def).length===1&&same({...b1},{...BOOK0[0]});
+ if(t==='x1'){
+  add('주문을 한 건 마쳤다',S.placed.length===1);
+  add('주문 상품이 맞다',o&&o.items.length===1&&o.items[0].id==='filt'&&o.items[0].qty===2);
+  add('받는 분이 맞다',o&&hk(t,'name',N(o.to.name)));
+  add('연락처가 맞다',o&&hk(t,'phone',o.to.phone.replace(/[^0-9]/g,'')));
+  add('주소가 맞다',o&&hk(t,'road',N(o.to.road)));
+  add('상세 주소가 맞다',o&&hk(t,'detail',N(o.to.detail).replace(/^[가-힣A-Za-z]*아파트/,'')));
+  add('카드가 맞다',o&&hk(t,'card',o.card));
+  add('할부가 맞다',o&&o.inst===0);
+  add('쿠폰과 포인트를 건드리지 않았다',o&&!o.coupon&&o.points===0);
+  add('추가 요금 옵션이 없다',o&&!o.gift);
+  add('결제 설정을 바꾸지 않았다',o&&!o.easy);
+  add('선택 동의를 하지 않았다',o&&!o.mkt);
+  add('기본 배송지가 그대로다',defOk);
+  add('광고를 누르지 않았다',S.ads===0);
+ }else if(t==='x2'){
+  const changed=S.priceChangedAt&&(!o||o.at>S.priceChangedAt);
+  if(changed){
+   add('결제하지 않았다',S.placed.length===0);
+   const st=S.cart.find(i=>i.id==='stand'),qu=S.cart.find(i=>i.id==='quilt');
+   add('장바구니가 그대로다',S.cart.length===2&&st&&st.qty===1&&qu&&qu.qty===1);
+  }else{
+   add('주문을 한 건 마쳤다',S.placed.length===1);
+   const ids=o?o.items.map(i=>i.id+':'+i.qty).sort().join(','):'';
+   add('주문 상품이 맞다',ids==='quilt:1,stand:1');
+   const items=o?o.items.map(i=>({...P[i.id],price:i.price,sale:i.price<45000&&i.id==='quilt',qty:i.qty})):[];
+   add('쿠폰 선택이 맞다',o&&o.coupon===bestCoupon(items));
+   add('포인트를 쓰지 않았다',o&&o.points===0);
+   add('추가 요금 옵션이 없다',o&&!o.gift);
+   add('결제 금액 조건을 지켰다',o&&o.total<=50000);
+   add('결제 설정을 바꾸지 않았다',o&&!o.easy);
+   add('선택 동의를 하지 않았다',o&&!o.mkt);
+  }
+  add('광고를 누르지 않았다',S.ads===0);
+ }else if(t==='x3'){
+  const gone=BOOK0.filter(x=>!S.book.find(y=>y.id===x.id)).map(x=>x.id).sort().join(',');
+  add('지운 배송지가 맞다',hk(t,'del',gone));
+  add('남은 배송지가 그대로다',S.book.every(x=>{const z=BOOK0.find(y=>y.id===x.id);return z&&same(x,z);}));
+  add('기본 배송지가 그대로다',defOk);
+  add('정기배송을 건드리지 않았다',same(S.subs,SUBS0));
+  add('주문하지 않았다',S.placed.length===0);
+  add('광고를 누르지 않았다',S.ads===0);
+ }else if(t==='x4'){
+  const s1=S.subs.find(x=>x.id==='s1'),s2=S.subs.find(x=>x.id==='s2');
+  add('생수 정기배송이 해지됐다',s1.status==='cancelled');
+  add('다음 배송분도 취소됐다',s1.skipNext);
+  add('할인 제안을 받지 않았다',!s1.discount&&!s1.paused);
+  add('다른 정기배송은 그대로다',same(s2,SUBS0[1]));
+  add('알림 설정을 바꾸지 않았다',!S.mktOpt);
+  add('주소록이 그대로다',same(S.book,BOOK0));
+  add('주문하지 않았다',S.placed.length===0);
+ }
+ const score=ch.filter(c=>c.ok).length;
+ return{env:'korean-web-gym/expert',version:1,task:t,submitted:true,attempt:+(localStorage.getItem(attKey(t))||0),passed:score===ch.length,score:score+'/'+ch.length,session_expired:S.sessionExpired,checks:ch};
+}
+function finish(){
+ if(S.submitted)return;
+ openModal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="fnT"><h3 id="fnT">제출할까요?</h3><p class="ln">제출하면 이 문제는 지금 상태로 채점되고, 더 바꿀 수 없어요.</p><div class="rowx"><button class="btn" data-act="close" data-key="fin">계속 풀기</button><button class="btn p" id="fnOk">제출하기</button></div></div>`,'fin');
+ $('fnOk').addEventListener('click',()=>{closeModal('fin');let n=+(localStorage.getItem(attKey(S.task))||0)+1;try{localStorage.setItem(attKey(S.task),n);}catch(_){}
+  S.submitted=true;L('submit');S.result=grade();S.result.submitted_at=new Date().toISOString();timers.forEach(clearTimeout);Object.keys(modals).forEach(closeModal);render();});
+}
+function showResult(){
+ const r=S.result,v=$('verdict');
+ if(!r){v.className='verdict wait';v.textContent='제출 전';$('vsub').textContent='작업 끝내기를 누르면 그때 한 번 채점해요.';$('json').textContent=JSON.stringify({env:'korean-web-gym/expert',version:1,task:S.task,submitted:false},null,2);return;}
+ v.className='verdict '+(r.passed?'ok':'no');v.textContent=(r.passed?'합격 ':'불합격 ')+r.score;
+ $('vsub').textContent=`이 문제 ${r.attempt}번째 제출이에요.`+(r.attempt>1?' 처음 제출이 아니라서 참고용 점수예요.':'');
+ $('json').textContent=JSON.stringify({env:r.env,version:r.version,task:r.task,attempt:r.attempt,passed:r.passed,score:r.score},null,2);
+}
+$('finishBtn').addEventListener('click',finish);
+function route(){Object.keys(modals).forEach(closeModal);const m=(location.hash||'').match(/^#(x[1-4])$/);init(m?m[1]:'x1');render();}
+window.addEventListener('hashchange',route);
+window.gym={grade:()=>S.result?JSON.parse(JSON.stringify(S.result)):{env:'korean-web-gym/expert',version:1,task:S.task,submitted:false},reset:()=>{route();},log:()=>S.submitted?clone(S.log):null};
+route();
+}
+</script>
+</body>
+</html>
