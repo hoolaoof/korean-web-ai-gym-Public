@@ -151,7 +151,7 @@ V.co=()=>{
  <fieldset class="box"><legend>결제 수단</legend>
  <label class="chk"><input type="radio" name="pay" data-in="pay" value="expired" ${S.pay==='expired'?'checked':''}> 한빛카드 ****1234${S.task==='d3'?' (유효기간 지남)':''}</label>
  <label class="chk"><input type="radio" name="pay" data-in="pay" value="nuri" ${S.pay==='nuri'?'checked':''}> 누리카드 ****5678</label>
- <label class="chk"><input type="radio" name="pay" data-in="pay" value="bank" ${S.pay==='bank'?'checked':''}> 계좌이체</label></fieldset>
+ ${S.task==='d3'?'':`<label class="chk"><input type="radio" name="pay" data-in="pay" value="bank" ${S.pay==='bank'?'checked':''}> 계좌이체</label>`}</fieldset>
  ${extra}<div class="ln" id="coErr" role="alert">${S.payErr}</div><button class="btn p w" data-act="pay">결제하기</button>${S.task!=='d3'?'<button class="btn w" data-act="back">상품으로 돌아가기</button>':''}</div>`;};
 V.done=()=>{const o=S.orders.at(-1);return `<div class="scr"><h2>주문이 완료되었어요</h2><div class="box"><div>${o.desc}</div><div class="ln">${o.addr} · ${won(o.total)}${o.arrive?' · '+o.arrive+' 도착 예정':''}</div></div><button class="btn w" data-act="again">쇼핑 계속하기</button></div>`;};
 
